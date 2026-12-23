@@ -15,11 +15,20 @@ import styles from './AppShell.module.css';
 import { AppSidebar } from './AppSidebar';
 import { notBuiltYet } from './notBuiltYet';
 import { useTheme } from './useTheme';
+import type { Route } from '../routes';
 
 const isNarrow = () => matchMedia('(max-width: 1023px)').matches;
 
 /** Sidebar and top bar, shared by every screen. */
-export function AppShell({ breadcrumbs, children }: { breadcrumbs: ReactNode; children: ReactNode }) {
+export function AppShell({
+  route,
+  breadcrumbs,
+  children,
+}: {
+  route: Route;
+  breadcrumbs: ReactNode;
+  children: ReactNode;
+}) {
   const [isSidebarOpen, setSidebarOpen] = useState(() => !isNarrow());
   const [theme, setTheme] = useTheme();
 
@@ -36,7 +45,13 @@ export function AppShell({ breadcrumbs, children }: { breadcrumbs: ReactNode; ch
     <div className={styles.shell}>
       {isSidebarOpen ? (
         <>
-          <AppSidebar onCollapse={() => setSidebarOpen(false)} />
+          <AppSidebar
+            route={route}
+            onCollapse={() => setSidebarOpen(false)}
+            onNavigate={() => {
+              if (isNarrow()) setSidebarOpen(false);
+            }}
+          />
           <div className={styles.backdrop} aria-hidden="true" onClick={() => setSidebarOpen(false)} />
         </>
       ) : null}

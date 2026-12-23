@@ -3,34 +3,6 @@
   gap: var(--spacing-6);
 }
 
-.titleRow,
-.titleGroup,
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.titleRow {
-  justify-content: space-between;
-  gap: var(--spacing-4);
-}
-
-.titleGroup {
-  gap: var(--spacing-2) var(--spacing-5);
-}
-
-.controls {
-  gap: var(--spacing-2);
-}
-
-.title {
-  color: var(--foreground);
-  font-size: var(--text-3xl);
-  font-weight: var(--font-weight-bold);
-  line-height: var(--text-3xl--line-height);
-}
-
 .period {
   width: calc(var(--spacing) * 50);
 }

@@ -252,15 +252,15 @@ export function getImpressions(range: RangeId, share: Share) {
   };
 }
 
-/** The numbers on screen as CSV, for the export button. */
-export function toCsv(
+/** The numbers on screen as rows, for the export button. */
+export function toRows(
   platform: Platform,
   dates: string,
   overview: ReturnType<typeof getOverview>,
   impressions: ReturnType<typeof getImpressions>,
 ) {
   const { stats, breakdown } = overview;
-  const rows: (string | number)[][] = [
+  return [
     ['Platform', platform.label],
     ['Period', dates],
     [],
@@ -275,6 +275,5 @@ export function toCsv(
     [],
     ['Month', 'Impressions'],
     ...impressions.bars.map((b) => [`${b.label} ${b.year}`, Math.round(b.value)]),
-  ];
-  return rows.map((row) => row.map((cell) => `"${cell}"`).join(',')).join('\n');
+  ] as (string | number)[][];
 }

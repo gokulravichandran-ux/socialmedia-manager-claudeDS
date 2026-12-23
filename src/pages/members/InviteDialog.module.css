@@ -1,0 +1,6 @@
+/* Layout only. Every value is a Claude DS token. */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}

@@ -1,0 +1,172 @@
+/* Layout only. Every value is a Claude DS token. */
+.page,
+.profile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.card {
+  gap: var(--spacing-5);
+  padding: var(--spacing-6);
+}
+
+.cardHeader {
+  gap: var(--spacing-1);
+}
+
+.cardTitle {
+  color: var(--foreground);
+  font-size: var(--text-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--text-lg--line-height);
+}
+
+.summary {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: var(--spacing-6);
+}
+
+.identity {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-0-5);
+  min-width: 0;
+}
+
+.email {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--foreground);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-base--line-height);
+}
+
+.muted,
+.fact dt {
+  color: var(--muted);
+}
+
+.muted {
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-4) var(--spacing-8);
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+}
+
+.fact dt {
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+}
+
+.fact dd {
+  display: flex;
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-sm--line-height);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--spacing) * 95);
+  align-items: start;
+  gap: var(--spacing-4);
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  min-width: 0;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-5) var(--spacing-4);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.itemIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--spacing-8);
+  height: var(--spacing-8);
+  border-radius: var(--radius-xl);
+  background: var(--default);
+  color: var(--foreground);
+}
+
+.itemText {
+  flex: 1;
+  min-width: 0;
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+
+.permission {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-0-5);
+  min-width: 0;
+}
+
+.permissionName {
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-sm--line-height);
+}
+
+.permissionHint {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+}
+
+@media (max-width: 1279px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .identity {
+    flex-basis: 100%;
+  }
+}

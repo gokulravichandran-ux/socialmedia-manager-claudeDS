@@ -1,0 +1,64 @@
+/* Layout only. Every value is a Claude DS token. */
+.page,
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-4);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.search {
+  width: calc(var(--spacing) * 80);
+  max-width: 100%;
+}
+
+.role {
+  width: calc(var(--spacing) * 45);
+}
+
+.statuses {
+  gap: var(--spacing-2);
+  margin-inline-start: auto;
+}
+
+/* Holds the table's hidden screen reader text, so the page itself never scrolls sideways. */
+.table {
+  position: relative;
+}
+
+.row {
+  cursor: pointer;
+}
+
+.pages {
+  display: flex;
+  gap: var(--spacing-1);
+}
+
+@media (max-width: 1279px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .statuses {
+    margin-inline-start: 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
