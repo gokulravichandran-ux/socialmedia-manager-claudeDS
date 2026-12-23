@@ -29,6 +29,7 @@ import {
 import type { ReactNode } from 'react';
 import styles from './AppShell.module.css';
 import { notBuiltYet } from './notBuiltYet';
+import { hrefTo, type Route } from '../routes';
 
 /** A destination without a screen yet: the link stays visible and says so when pressed. */
 function SoonItem({ icon, children }: { icon: ReactNode; children: string }) {
@@ -46,7 +47,15 @@ function SoonItem({ icon, children }: { icon: ReactNode; children: string }) {
   );
 }
 
-export function AppSidebar({ onCollapse }: { onCollapse: () => void }) {
+export function AppSidebar({
+  route,
+  onCollapse,
+  onNavigate,
+}: {
+  route: Route;
+  onCollapse: () => void;
+  onNavigate: () => void;
+}) {
   return (
     <Sidebar
       className={styles.sidebar}
@@ -86,12 +95,24 @@ export function AppSidebar({ onCollapse }: { onCollapse: () => void }) {
     >
       <SoonItem icon={<HouseIcon />}>Dashboard</SoonItem>
       <SoonItem icon={<CalendarIcon />}>Calendar</SoonItem>
-      <NavItem href="#" icon={<ChartColumnIcon />} isActive onClick={(event) => event.preventDefault()}>
+      <NavItem
+        href={hrefTo({ page: 'analytics' })}
+        icon={<ChartColumnIcon />}
+        isActive={route.page === 'analytics'}
+        onClick={onNavigate}
+      >
         Analytics
       </NavItem>
       <SoonItem icon={<TrayIcon />}>Inbox</SoonItem>
       <NavSection label="Workspace">
-        <SoonItem icon={<Cubes3Icon />}>Organization</SoonItem>
+        <NavItem
+          href={hrefTo({ page: 'members' })}
+          icon={<Cubes3Icon />}
+          isActive={route.page !== 'analytics'}
+          onClick={onNavigate}
+        >
+          Organization
+        </NavItem>
         <SoonItem icon={<PlugConnectionIcon />}>Connectors</SoonItem>
       </NavSection>
       <NavSection label="Publishing">

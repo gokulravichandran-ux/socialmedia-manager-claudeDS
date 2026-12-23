@@ -1,0 +1,28 @@
+/* Layout only. Every value is a Claude DS token. */
+.header,
+.group,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.header {
+  justify-content: space-between;
+  gap: var(--spacing-4);
+}
+
+.group {
+  gap: var(--spacing-2) var(--spacing-5);
+}
+
+.actions {
+  gap: var(--spacing-2);
+}
+
+.title {
+  color: var(--foreground);
+  font-size: var(--text-3xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--text-3xl--line-height);
+}
