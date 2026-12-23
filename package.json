@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.2",
-    "@gokulravichandran-ux/claude-ds": "file:vendor/claude-ds-0.3.0.tgz",
+    "@gokulravichandran-ux/claude-ds": "file:vendor/claude-ds-0.3.1.tgz",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
