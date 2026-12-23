@@ -1,0 +1,84 @@
+/* Layout only. Every value is a Claude DS token. */
+.page {
+  gap: var(--spacing-6);
+}
+
+.titleRow,
+.titleGroup,
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.titleRow {
+  justify-content: space-between;
+  gap: var(--spacing-4);
+}
+
+.titleGroup {
+  gap: var(--spacing-2) var(--spacing-5);
+}
+
+.controls {
+  gap: var(--spacing-2);
+}
+
+.title {
+  color: var(--foreground);
+  font-size: var(--text-3xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--text-3xl--line-height);
+}
+
+.period {
+  width: calc(var(--spacing) * 50);
+}
+
+.range {
+  width: calc(var(--spacing) * 44);
+}
+
+.overview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-4);
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--spacing) * 95);
+  gap: var(--spacing-4);
+}
+
+.donut {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 1279px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bars,
+  .bars > * {
+    gap: var(--spacing-1);
+  }
+}

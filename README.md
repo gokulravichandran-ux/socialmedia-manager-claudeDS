@@ -22,6 +22,14 @@ npm run dev
 | `npm run check:ds` | Fail if anything other than Claude DS components and tokens is used |
 | `npm run verify`   | Every check CI runs (first time: `npx playwright install chromium`) |
 
+## Screens
+
+| Screen    | Figma                                                | Code                      |
+| --------- | ---------------------------------------------------- | ------------------------- |
+| Analytics | Dashboard section: `5:3538` (Light), `5:3579` (Dark) | `src/pages/Analytics.tsx` |
+
+Dark mode is in the account menu, top right.
+
 ## Updating Claude DS
 
 In the Claude DS repository, check out the release tag, then run `npm ci`, `npm run build` and `npm pack`. Copy the

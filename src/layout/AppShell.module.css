@@ -1,0 +1,75 @@
+/* Layout only. Every value is a Claude DS token. */
+.shell {
+  display: flex;
+  min-height: 100dvh;
+  background: var(--background);
+}
+
+/* The sidebar stays in view while the page scrolls. */
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  height: 100dvh;
+  z-index: 20;
+}
+
+.backdrop {
+  display: none;
+}
+
+.appName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--foreground);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--text-base--line-height);
+}
+
+.appMenu {
+  flex-shrink: 0;
+}
+
+.push {
+  margin-inline-start: auto;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-6);
+  min-width: 0;
+  padding: var(--spacing-5) var(--spacing-8) var(--spacing-8);
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+/* Smaller screens: the sidebar opens over the page. */
+@media (max-width: 1023px) {
+  .sidebar {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+  }
+
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: var(--backdrop);
+  }
+}
+
+@media (max-width: 639px) {
+  .main {
+    padding: var(--spacing-4);
+  }
+}
