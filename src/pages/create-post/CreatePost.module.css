@@ -1,0 +1,186 @@
+/* Layout only. Every value is a Claude DS token. */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--spacing) * 102);
+  align-items: start;
+  gap: var(--spacing-4);
+}
+
+.left,
+.right {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--spacing-4);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.label,
+.count {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+
+/* Post to */
+.accounts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-2);
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+  min-width: 0;
+  padding-inline: var(--spacing-2);
+}
+
+.accountLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.accountText {
+  display: flex;
+  flex-direction: column;
+  font-weight: var(--font-weight-normal);
+}
+
+.accountName {
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+
+.accountHandle {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs--line-height);
+}
+
+/* Content */
+.caption {
+  min-height: calc(var(--spacing) * 33);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-1);
+  margin-inline-start: auto;
+}
+
+.media {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+
+.mediaItem {
+  border-radius: var(--radius-xl);
+}
+
+.mediaItem[draggable='true'] {
+  cursor: grab;
+}
+
+/* The whole thumbnail is dragged, not the picture inside it. */
+.mediaItem img {
+  pointer-events: none;
+}
+
+.mediaItem[data-dragged] {
+  opacity: 0.5;
+}
+
+.mediaItem[data-target] {
+  box-shadow: var(--focus-ring);
+}
+
+/* Schedule */
+.when {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--spacing-4);
+}
+
+.suggestions {
+  gap: var(--spacing-2);
+}
+
+/* Preview and checks */
+.tabs {
+  flex-wrap: wrap;
+}
+
+.preview {
+  width: 100%;
+  max-width: calc(var(--spacing) * 90);
+}
+
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.check:focus {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+@media (max-width: 1279px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .right {
+    grid-template-columns: calc(var(--spacing) * 102) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .right {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .caption {
+    min-height: calc(var(--spacing) * 43);
+  }
+
+  .accounts,
+  .when {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .count {
+    flex-basis: 100%;
+    margin-inline-start: 0;
+  }
+}

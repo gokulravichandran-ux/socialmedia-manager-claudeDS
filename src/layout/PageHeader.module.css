@@ -1,6 +1,7 @@
 /* Layout only. Every value is a Claude DS token. */
 .header,
 .group,
+.titleGroup,
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -16,6 +17,10 @@
   gap: var(--spacing-2) var(--spacing-5);
 }
 
+.titleGroup {
+  gap: var(--spacing-2) var(--spacing-3);
+}
+
 .actions {
   gap: var(--spacing-2);
 }
@@ -25,4 +30,18 @@
   font-size: var(--text-3xl);
   font-weight: var(--font-weight-bold);
   line-height: var(--text-3xl--line-height);
+}
+
+@media (max-width: 639px) {
+  .stacked {
+    width: 100%;
+  }
+
+  .stacked > * {
+    flex: 1;
+  }
+
+  .stacked > :last-child {
+    flex-basis: 100%;
+  }
 }

@@ -24,14 +24,15 @@ npm run dev
 
 ## Screens
 
-| Screen        | Figma                                                | Code                                 |
-| ------------- | ---------------------------------------------------- | ------------------------------------ |
-| Analytics     | Dashboard section: `5:3538` (Light), `5:3579` (Dark) | `src/pages/Analytics.tsx`            |
-| Members       | User management flow: `5:3624`, `5:3724`, `5:3841`   | `src/pages/members/Members.tsx`      |
-| Member detail | User management flow: `5:3966`, `5:4072`             | `src/pages/members/MemberDetail.tsx` |
+| Screen        | Figma                                                   | Code                                   |
+| ------------- | ------------------------------------------------------- | -------------------------------------- |
+| Analytics     | Dashboard section: `5:3538` (Light), `5:3579` (Dark)    | `src/pages/Analytics.tsx`              |
+| Members       | User management flow: `5:3624`, `5:3724`, `5:3841`      | `src/pages/members/Members.tsx`        |
+| Member detail | User management flow: `5:3966`, `5:4072`                | `src/pages/members/MemberDetail.tsx`   |
+| Create post   | Create post flow: `33:3963` (eight screens, Jira WAT-8) | `src/pages/create-post/CreatePost.tsx` |
 
-Pages are linked in `src/routes.ts`. Dark mode is in the account menu, top right. Changes to members are kept in
-memory, so reloading brings the sample data back.
+Pages are linked in `src/routes.ts`. Dark mode is in the account menu, top right. Changes to members
+and posts are kept in memory, so reloading brings the sample data back.
 
 ## Updating Claude DS
 
