@@ -65,7 +65,7 @@ export function AppShell({
               onClick={() => setSidebarOpen(true)}
             />
           )}
-          {breadcrumbs}
+          <div className={styles.breadcrumbs}>{breadcrumbs}</div>
           <IconButton
             aria-label="Quick actions"
             variant="ghost"

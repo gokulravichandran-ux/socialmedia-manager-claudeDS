@@ -108,7 +108,7 @@ export function AppSidebar({
         <NavItem
           href={hrefTo({ page: 'members' })}
           icon={<Cubes3Icon />}
-          isActive={route.page !== 'analytics'}
+          isActive={route.page === 'members' || route.page === 'member'}
           onClick={onNavigate}
         >
           Organization
@@ -116,7 +116,14 @@ export function AppSidebar({
         <SoonItem icon={<PlugConnectionIcon />}>Connectors</SoonItem>
       </NavSection>
       <NavSection label="Publishing">
-        <SoonItem icon={<PencilToSquareIcon />}>Create Post</SoonItem>
+        <NavItem
+          href={hrefTo({ page: 'create-post' })}
+          icon={<PencilToSquareIcon />}
+          isActive={route.page === 'create-post'}
+          onClick={onNavigate}
+        >
+          Create Post
+        </NavItem>
         <SoonItem icon={<ClockIcon />}>Bulk Schedule</SoonItem>
         <SoonItem icon={<FileTextIcon />}>My Posts</SoonItem>
       </NavSection>

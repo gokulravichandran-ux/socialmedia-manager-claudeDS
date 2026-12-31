@@ -6,22 +6,6 @@
   gap: var(--spacing-6);
 }
 
-.card {
-  gap: var(--spacing-5);
-  padding: var(--spacing-6);
-}
-
-.cardHeader {
-  gap: var(--spacing-1);
-}
-
-.cardTitle {
-  color: var(--foreground);
-  font-size: var(--text-lg);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--text-lg--line-height);
-}
-
 .summary {
   flex-direction: row;
   flex-wrap: wrap;

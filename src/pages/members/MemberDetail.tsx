@@ -36,7 +36,7 @@ import { goTo } from '../../routes';
 import styles from './MemberDetail.module.css';
 import { MemberStatus } from './MemberStatus';
 import { RemoveMemberDialog } from './RemoveMemberDialog';
-import { SectionCard } from './SectionCard';
+import { SectionCard } from '../../layout/SectionCard';
 import type { MembersStore } from './useMembers';
 
 const permissionIntro = (role: Role, name: string) =>

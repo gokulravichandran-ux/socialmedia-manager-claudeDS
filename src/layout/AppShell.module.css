@@ -72,4 +72,14 @@
   .main {
     padding: var(--spacing-4);
   }
+
+  /* The trail gets its own line under the buttons. */
+  .topBar {
+    flex-wrap: wrap;
+  }
+
+  .breadcrumbs {
+    order: 1;
+    flex-basis: 100%;
+  }
 }
